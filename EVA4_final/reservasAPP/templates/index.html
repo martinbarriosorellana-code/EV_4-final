@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Local Gastronómico — Reservas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap 5 (CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body { font-family: "Poppins", sans-serif; }
+    .hero {
+      background: radial-gradient(circle at 20% 20%, rgba(255,255,255,.15), transparent 35%),
+                  radial-gradient(circle at 80% 0%, rgba(255,255,255,.10), transparent 40%),
+                  linear-gradient(135deg, #111827 0%, #1f2937 50%, #0f172a 100%);
+      color: white;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .badge-soft {
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.18);
+    }
+    .card-hover {
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0,0,0,.12);
+    }
+    .icon-circle {
+      width: 46px; height: 46px;
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 999px;
+      background: rgba(13,110,253,.12);
+      border: 1px solid rgba(13,110,253,.2);
+      font-weight: 700;
+      color: #0d6efd;
+    }
+    .mini {
+      font-size: .95rem;
+      color: #6b7280;
+    }
+  </style>
+</head>
+
+<body class="bg-light">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark hero">
+    <div class="container py-2">
+      <a class="navbar-brand fw-bold" href="/">
+        🍽️ Local Gastronómico
+        <span class="badge badge-soft rounded-pill ms-2 fw-semibold">EVA4_FINAL</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="/reservas/">Reservas</a></li>
+          <li class="nav-item"><a class="nav-link" href="/api/reservas/">API</a></li>
+          <li class="nav-item"><a class="nav-link" href="/admin/">Admin</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero py-5">
+    <div class="container py-3">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <h1 class="display-5 fw-bold mb-3">
+            Reserva tu mesa rápido, simple y seguro ✨
+          </h1>
+          <p class="lead mb-4" style="max-width: 52ch;">
+            Sistema web para gestionar reservas: crear, editar, eliminar y consultar en formato
+            <span class="fw-semibold">JSON</span> mediante una API pública.
+          </p>
+
+          <div class="d-flex flex-wrap gap-2">
+            <a href="/reservas/" class="btn btn-primary btn-lg">
+              Ir al CRUD de Reservas
+            </a>
+            <a href="/api/reservas/" class="btn btn-outline-light btn-lg">
+              Ver API (JSON)
+            </a>
+            <a href="/admin/" class="btn btn-light btn-lg">
+              Admin Django
+            </a>
+          </div>
+
+          <div class="mt-4 d-flex flex-wrap gap-2">
+            <span class="badge badge-soft rounded-pill px-3 py-2">✅ Django</span>
+            <span class="badge badge-soft rounded-pill px-3 py-2">✅ Django REST Framework</span>
+            <span class="badge badge-soft rounded-pill px-3 py-2">✅ MySQL (XAMPP)</span>
+            <span class="badge badge-soft rounded-pill px-3 py-2">✅ CRUD + API</span>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="card card-hover border-0 shadow-sm">
+            <div class="card-body p-4">
+              <h5 class="fw-bold mb-2">📌 Información del Local</h5>
+              <p class="mini mb-3">
+                Un famoso local gastronómico de la región que busca digitalizar la administración de reservas.
+              </p>
+
+              <div class="row g-3">
+                <div class="col-12">
+                  <div class="d-flex gap-3 align-items-start">
+                    <div class="icon-circle">⏰</div>
+                    <div>
+                      <div class="fw-semibold">Horarios</div>
+                      <div class="mini">Lun–Dom • 12:00 a 23:30</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-12">
+                  <div class="d-flex gap-3 align-items-start">
+                    <div class="icon-circle">📍</div>
+                    <div>
+                      <div class="fw-semibold">Ubicación</div>
+                      <div class="mini">Talca, Región del Maule (Chile)</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-12">
+                  <div class="d-flex gap-3 align-items-start">
+                    <div class="icon-circle">☎️</div>
+                    <div>
+                      <div class="fw-semibold">Contacto</div>
+                      <div class="mini">+56 9 1234 5678 • reservas@local.cl</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <hr class="my-4">
+
+              <div class="d-grid gap-2">
+                <a href="/reservas/crear/" class="btn btn-success">
+                  + Crear una reserva ahora
+                </a>
+                <small class="text-secondary text-center">
+                  Validación: cantidad de personas entre <strong>1 y 15</strong>.
+                </small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Features -->
+  <main class="container py-5">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card card-hover h-100 border-0 shadow-sm">
+          <div class="card-body p-4">
+            <div class="icon-circle mb-3">🧾</div>
+            <h5 class="fw-bold">CRUD Tradicional</h5>
+            <p class="mini mb-0">
+              Formularios para agregar, editar y eliminar reservas desde el sistema web.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card card-hover h-100 border-0 shadow-sm">
+          <div class="card-body p-4">
+            <div class="icon-circle mb-3">🔌</div>
+            <h5 class="fw-bold">API Pública</h5>
+            <p class="mini mb-0">
+              Endpoints REST en JSON para integrar futuras apps móviles.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card card-hover h-100 border-0 shadow-sm">
+          <div class="card-body p-4">
+            <div class="icon-circle mb-3">🛡️</div>
+            <h5 class="fw-bold">Administración</h5>
+            <p class="mini mb-0">
+              Gestión de reservas con el panel Admin de Django (en español).
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-5">
+      <p class="text-secondary mb-1">Programación Backend • TI2041</p>
+      <p class="text-secondary mb-0">EVA4 — API RESTful con integración a Base de Datos</p>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
